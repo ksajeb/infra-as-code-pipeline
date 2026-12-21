@@ -1,0 +1,41 @@
+node_modules
+.env
+
+# Dependencies
+node_modules/
+
+# Environment variables (keep the .env.example templates tracked)
+.env
+.env.*
+!.env.example
+
+# Build output
+client/dist/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Lockfiles: remove these lines if you want to commit them (recommended for teams)
+# package-lock.json
+
+# Local uploads (keep the folder itself)
+server/public/images/*
+!server/public/images/.gitkeep
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Coverage / cache
+coverage/
+.cache/
+.vite/
