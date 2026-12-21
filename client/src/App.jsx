@@ -18,7 +18,10 @@ import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 function Layout() {
   const { pathname } = useLocation();
   const { count } = useCart();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // useEffect(() => window.scrollTo(0, 0), [pathname]);
+   useEffect(() => {
+  window.scrollTo(0, 0);
+}, [pathname]);
   return (
     <>
       <Navbar />
