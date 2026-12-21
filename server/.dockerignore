@@ -1,0 +1,28 @@
+
+# Dependencies
+node_modules
+npm-debug.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+
+# Logs
+logs
+*.log
+
+# Testing and coverage
+coverage
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
+
