@@ -34,6 +34,11 @@ output "alb_arn" {
   value       = aws_lb.foodie_alb.arn
 }
 
+output "alb_arn_suffix" {
+  description = "ALB ARN suffix for CloudWatch metrics"
+  value       = aws_lb.foodie_alb.arn_suffix
+}
+
 output "frontend_target_group_arn" {
   value = aws_lb_target_group.frontend.arn
 }
@@ -82,4 +87,21 @@ output "frontend_autoscaling_target_arn" {
 output "backend_autoscaling_target_arn" {
   description = "Backend ECS autoscaling target ARN"
   value       = aws_appautoscaling_target.backend.arn
+}
+
+
+output "frontend_target_group_arn_suffix" {
+  description = "Frontend target group ARN suffix"
+  value       = aws_lb_target_group.frontend.arn_suffix
+}
+
+output "backend_target_group_arn_suffix" {
+  description = "Backend target group ARN suffix"
+  value       = aws_lb_target_group.backend.arn_suffix
+}
+
+
+output "alb_arn_suffix" {
+  description = "ALB ARN suffix for CloudWatch metrics"
+  value       = aws_lb.foodie_alb.arn_suffix
 }

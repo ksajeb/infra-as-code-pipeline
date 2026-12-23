@@ -55,4 +55,18 @@ module "monitoring" {
 
   project_name       = "${var.project_name}-${terraform.workspace}"
   log_retention_days = var.log_retention_days
+
+  ecs_cluster_name      = module.compute.ecs_cluster_name
+  frontend_service_name = module.compute.frontend_ecs_service_name
+  backend_service_name  = module.compute.backend_ecs_service_name
+  alb_arn_suffix        = module.compute.alb_arn_suffix
+
+  frontend_target_group_arn_suffix = module.compute.frontend_target_group_arn_suffix
+  backend_target_group_arn_suffix  = module.compute.backend_target_group_arn_suffix
+  alarm_email = var.alarm_email
+
+  ecs_cluster_name      = module.compute.ecs_cluster_name
+  frontend_service_name = module.compute.frontend_ecs_service_name
+  backend_service_name  = module.compute.backend_ecs_service_name
+  alb_arn_suffix        = module.compute.alb_arn_suffix
 }

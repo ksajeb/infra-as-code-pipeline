@@ -42,6 +42,7 @@ variable "log_retention_days" {
 }
 
 
+
 # ecs task definition related
 variable "image_tag" {
   description = "Docker image tag used by ECS"
@@ -59,4 +60,10 @@ variable "backend_secrets" {
   description = "Backend secrets referenced from AWS"
   type        = map(string)
   default     = {}
+}
+
+variable "alarm_email" {
+  description = "Email address for CloudWatch alarm notifications"
+  type        = string
+  default     = ""
 }
