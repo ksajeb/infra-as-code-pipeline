@@ -40,3 +40,23 @@ variable "log_retention_days" {
   type        = number
   default     = 14
 }
+
+
+# ecs task definition related
+variable "image_tag" {
+  description = "Docker image tag used by ECS"
+  type        = string
+  default     = "latest"
+}
+
+variable "backend_environment" {
+  description = "Non-sensitive backend environment variables"
+  type        = map(string)
+  default     = {}
+}
+
+variable "backend_secrets" {
+  description = "Backend secrets referenced from AWS"
+  type        = map(string)
+  default     = {}
+}

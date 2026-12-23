@@ -41,3 +41,34 @@ output "frontend_target_group_arn" {
 output "backend_target_group_arn" {
   value = aws_lb_target_group.backend.arn
 }
+
+# Frontend task definition
+output "frontend_task_definition_arn" {
+  description = "Frontend ECS task definition ARN"
+  value       = aws_ecs_task_definition.frontend.arn
+}
+
+# Backend task definition
+output "backend_task_definition_arn" {
+  description = "Backend ECS task definition ARN"
+  value       = aws_ecs_task_definition.backend.arn
+}
+
+output "frontend_task_definition_family" {
+  value = aws_ecs_task_definition.frontend.family
+}
+
+output "backend_task_definition_family" {
+  value = aws_ecs_task_definition.backend.family
+}
+
+#ecs service outputs
+output "frontend_ecs_service_name" {
+  description = "Frontend ECS service name"
+  value       = aws_ecs_service.frontend.name
+}
+
+output "backend_ecs_service_name" {
+  description = "Backend ECS service name"
+  value       = aws_ecs_service.backend.name
+}

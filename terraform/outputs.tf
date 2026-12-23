@@ -55,6 +55,26 @@ output "ecs_cluster_arn" {
   value = module.compute.ecs_cluster_arn
 }
 
+output "frontend_task_definition_arn" {
+  value = module.compute.frontend_task_definition_arn
+}
+
+output "backend_task_definition_arn" {
+  value = module.compute.backend_task_definition_arn
+}
+
+# ecs service outputs
+output "frontend_ecs_service_name" {
+  value = module.compute.frontend_ecs_service_name
+}
+
+output "backend_ecs_service_name" {
+  value = module.compute.backend_ecs_service_name
+}
+
+
+
+
 
 # montoring related outputs
 

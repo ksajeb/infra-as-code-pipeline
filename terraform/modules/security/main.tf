@@ -22,14 +22,21 @@ resource "aws_security_group" "alb" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # frontend
   ingress {
-    description = "Allow SSH"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = [aws_security_group.alb.id]
   }
 
+  # backend
+  ingress {
+    from_port       = 5000
+    to_port         = 5000
+    protocol        = "tcp"
+    security_groups = [aws_security_group.alb.id]
+  }
   # Allow outbound traffic
   egress {
     from_port   = 0
@@ -45,10 +52,7 @@ resource "aws_security_group" "alb" {
 }
 
 
-# --------------------------------
-# ECS Security Group
-# --------------------------------
-
+#ecs security group
 resource "aws_security_group" "ecs" {
   name        = "${var.project_name}-ecs-sg"
   description = "Security group for ECS Fargate tasks"
@@ -78,10 +82,7 @@ resource "aws_security_group" "ecs" {
 }
 
 
-# --------------------------------
-# ECS Task Execution Role
-# --------------------------------
-
+#ecs taask execution
 data "aws_iam_policy_document" "ecs_task_execution_assume_role" {
   statement {
     effect  = "Allow"
@@ -111,10 +112,7 @@ resource "aws_iam_role_policy_attachment" "ecs_execution" {
 }
 
 
-# --------------------------------
-# ECS Task Role
-# --------------------------------
-
+#ecs task role
 resource "aws_iam_role" "ecs_task" {
   name               = "${var.project_name}-ecs-task-role"
   assume_role_policy = data.aws_iam_policy_document.ecs_task_execution_assume_role.json
