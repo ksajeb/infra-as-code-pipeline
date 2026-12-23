@@ -6,3 +6,18 @@ module "networking" {
   public_subnet_cidrs  = var.public_subnet_cidrs
   private_subnet_cidrs = var.private_subnet_cidrs
 }
+
+
+module "security" {
+  source = "./modules/security"
+
+  project_name   = "${var.project_name}-${terraform.workspace}"
+  vpc_id         = module.networking.vpc_id
+  container_port = 5000
+}
+
+module "compute" {
+  source = "./modules/compute"
+
+  project_name = "${var.project_name}-${terraform.workspace}"
+}
