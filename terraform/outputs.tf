@@ -56,3 +56,16 @@ output "ecs_cluster_arn" {
 }
 
 
+# montoring related outputs
+
+output "cloudwatch_log_group_name" {
+  description = "Foodie CloudWatch log group"
+  value       = module.monitoring.log_group_name
+}
+
+output "cloudwatch_log_group_arn" {
+  description = "Foodie CloudWatch log group ARN"
+  value       = module.monitoring.log_group_arn
+}
+
+

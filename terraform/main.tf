@@ -1,3 +1,4 @@
+# networking config
 module "networking" {
   source = "./modules/networking"
 
@@ -8,6 +9,8 @@ module "networking" {
 }
 
 
+
+# security config
 module "security" {
   source = "./modules/security"
 
@@ -16,6 +19,9 @@ module "security" {
   container_port = 5000
 }
 
+
+
+# compute config
 module "compute" {
   source = "./modules/compute"
 
@@ -23,4 +29,14 @@ module "compute" {
   vpc_id                = module.networking.vpc_id
   public_subnet_ids     = module.networking.public_subnet_ids
   alb_security_group_id = module.security.alb_security_group_id
+}
+
+
+
+# monitoring config
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  project_name       = "${var.project_name}-${terraform.workspace}"
+  log_retention_days = var.log_retention_days
 }
