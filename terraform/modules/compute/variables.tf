@@ -111,3 +111,22 @@ variable "backend_desired_count" {
   type        = number
   default     = 2
 }
+
+# auto scaling related
+variable "minimum_task_count" {
+  description = "Minimum number of ECS tasks"
+  type        = number
+  default     = 2
+}
+
+variable "maximum_task_count" {
+  description = "Maximum number of ECS tasks"
+  type        = number
+  default     = 6
+}
+
+variable "cpu_target_value" {
+  description = "Target average CPU utilization percentage"
+  type        = number
+  default     = 60
+}

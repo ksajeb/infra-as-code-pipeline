@@ -71,7 +71,14 @@ output "frontend_ecs_service_name" {
 output "backend_ecs_service_name" {
   value = module.compute.backend_ecs_service_name
 }
+# auto-scaling related
+output "frontend_autoscaling_target_arn" {
+  value = module.compute.frontend_autoscaling_target_arn
+}
 
+output "backend_autoscaling_target_arn" {
+  value = module.compute.backend_autoscaling_target_arn
+}
 
 
 

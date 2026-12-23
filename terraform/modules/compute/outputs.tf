@@ -72,3 +72,14 @@ output "backend_ecs_service_name" {
   description = "Backend ECS service name"
   value       = aws_ecs_service.backend.name
 }
+
+# auto scaling related
+output "frontend_autoscaling_target_arn" {
+  description = "Frontend ECS autoscaling target ARN"
+  value       = aws_appautoscaling_target.frontend.arn
+}
+
+output "backend_autoscaling_target_arn" {
+  description = "Backend ECS autoscaling target ARN"
+  value       = aws_appautoscaling_target.backend.arn
+}

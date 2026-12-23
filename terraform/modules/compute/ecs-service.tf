@@ -27,6 +27,9 @@ resource "aws_ecs_service" "frontend" {
   depends_on = [
     aws_lb_listener.http
   ]
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
 
   tags = {
     Name    = "${var.project_name}-frontend-service"
@@ -66,6 +69,9 @@ resource "aws_ecs_service" "backend" {
     aws_lb_listener_rule.backend
   ]
 
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
   tags = {
     Name    = "${var.project_name}-backend-service"
     Project = var.project_name
