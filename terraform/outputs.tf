@@ -30,6 +30,10 @@ output "ecs_execution_role_arn" {
 output "ecs_task_role_arn" {
   value = module.security.ecs_task_role_arn
 }
+output "alb_dns_name" {
+  description = "Foodie application load balancer DNS"
+  value       = module.compute.alb_dns_name
+}
 
 
 
@@ -50,8 +54,5 @@ output "ecs_cluster_name" {
 output "ecs_cluster_arn" {
   value = module.compute.ecs_cluster_arn
 }
-
-
-
 
 
