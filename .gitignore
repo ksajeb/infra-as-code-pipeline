@@ -45,8 +45,13 @@ coverage/
 *.tfstate
 *.tfstate.*
 *.tfplan
+*.tfplan.*
 crash.log
+crash.*.log
 
-# Sensitive files
-*.auto.tfvars
-secret.tfvars
+# Sensitive variable files
+*.tfvars
+*.tfvars.json
+
+# Terraform dependency lock file should remain tracked
+!**/.terraform.lock.hcl
