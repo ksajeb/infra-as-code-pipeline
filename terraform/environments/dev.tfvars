@@ -16,7 +16,12 @@ private_subnet_cidrs = [
 log_retention_days = 7
 image_tag          = "latest"
 
-backend_environment = {}
-backend_secrets     = {}
+backend_environment = {
+  PORT = "5000"
+}
+backend_secrets = {
+  MONGO_URI  = "arn:aws:secretsmanager:ap-south-1:287785301111:secret:foodie/dev/MONGO_URI-qgISAQ"
+  JWT_SECRET = "arn:aws:secretsmanager:ap-south-1:287785301111:secret:foodie/dev/JWT_SECRET-hyhc8V"
+}
 
 alarm_email = ""

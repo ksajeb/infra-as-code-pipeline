@@ -17,7 +17,10 @@ export function AuthProvider({ children }) {
   }, []);
 
   const authenticate = async (mode, body) => {
-    const { data } = await api.post(`/auth/${mode}`, body);
+	const endpoint = mode === 'signup' ? 'register' : 'login';
+
+    const { data } = await api.post(`/auth/${endpoint}`, body);
+
     localStorage.setItem('foodie_token', data.token);
     setUser(data.user);
     return data.user;

@@ -46,6 +46,15 @@ resource "aws_security_group" "ecs" {
   # Allow application traffic only from ALB
   ingress {
     description     = "Allow application traffic from ALB"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = [aws_security_group.alb.id]
+  }
+
+  # Allow backend traffic from ALB
+  ingress {
+    description     = "Allow backend traffic from ALB"
     from_port       = var.container_port
     to_port         = var.container_port
     protocol        = "tcp"
@@ -106,4 +115,32 @@ resource "aws_iam_role" "ecs_task" {
     Name    = "${var.project_name}-ecs-task-role"
     Project = var.project_name
   }
+}
+
+# Allow ECS to retrieve Foodie application secrets
+data "aws_caller_identity" "current" {}
+
+data "aws_region" "current" {}
+
+resource "aws_iam_role_policy" "ecs_secrets_access" {
+  name = "${var.project_name}-ecs-secrets-access"
+  role = aws_iam_role.ecs_execution.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+
+        Action = [
+          "secretsmanager:GetSecretValue"
+        ]
+
+        Resource = [
+          "arn:aws:secretsmanager:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:secret:foodie/*"
+        ]
+      }
+    ]
+  })
 }
