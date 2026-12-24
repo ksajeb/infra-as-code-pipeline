@@ -95,4 +95,6 @@ output "cloudwatch_log_group_arn" {
   value       = module.monitoring.log_group_arn
 }
 
-
+output "monitoring_sns_topic_arn" {
+  value = module.monitoring.sns_topic_arn
+}

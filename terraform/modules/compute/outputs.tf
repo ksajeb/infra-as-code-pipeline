@@ -99,9 +99,3 @@ output "backend_target_group_arn_suffix" {
   description = "Backend target group ARN suffix"
   value       = aws_lb_target_group.backend.arn_suffix
 }
-
-
-output "alb_arn_suffix" {
-  description = "ALB ARN suffix for CloudWatch metrics"
-  value       = aws_lb.foodie_alb.arn_suffix
-}

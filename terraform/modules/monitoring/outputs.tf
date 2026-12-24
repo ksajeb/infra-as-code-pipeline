@@ -8,18 +8,7 @@ output "log_group_arn" {
   value       = aws_cloudwatch_log_group.foodie-cw-log-grp.arn
 }
 
-variable "frontend_target_group_arn_suffix" {
-  description = "Frontend target group ARN suffix"
-  type        = string
-}
-
-variable "backend_target_group_arn_suffix" {
-  description = "Backend target group ARN suffix"
-  type        = string
-}
-
-variable "alarm_email" {
-  description = "Email address for CloudWatch alarm notifications"
-  type        = string
-  default     = "sajebk007@gmail.com"
+output "sns_topic_arn" {
+  description = "SNS topic ARN for CloudWatch notifications"
+  value       = aws_sns_topic.foodie_alerts.arn
 }
