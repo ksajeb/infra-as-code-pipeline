@@ -37,11 +37,8 @@ jobs:
       - name: Terraform validation
         run: terraform validate
 
-      - name: Terraform Plan
-        run: terraform plan
-
       - name: Setup Terraform TFLint
-        uses: terraform-linters/tflint-action@v4
+        uses: terraform-linters/setup-tflint@v6
 
       - name: Initialize TFLint
         run: tflint --init
