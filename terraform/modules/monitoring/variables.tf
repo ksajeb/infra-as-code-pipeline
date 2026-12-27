@@ -25,20 +25,20 @@ variable "backend_service_name" {
   type        = string
 }
 
-variable "alb_arn_suffix" {
-  description = "Application Load Balancer ARN suffix"
-  type        = string
-}
+#variable "alb_arn_suffix" {
+# description = "Application Load Balancer ARN suffix"
+# type        = string
+#}
 
-variable "frontend_target_group_arn_suffix" {
-  description = "Frontend target group ARN suffix"
-  type        = string
-}
+#variable "frontend_target_group_arn_suffix" {
+# description = "Frontend target group ARN suffix"
+# type        = string
+#}
 
-variable "backend_target_group_arn_suffix" {
-  description = "Backend target group ARN suffix"
-  type        = string
-}
+#variable "backend_target_group_arn_suffix" {
+#  description = "Backend target group ARN suffix"
+#  type        = string
+#}
 
 variable "alarm_email" {
   description = "Email address for CloudWatch alarm notifications"
