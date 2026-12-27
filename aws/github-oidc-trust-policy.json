@@ -10,7 +10,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:ksajeb/infra-as-code-pipeline:ref:refs/heads/main"
+	  "token.actions.githubusercontent.com:sub": "repo:ksajeb@147521266/infra-as-code-pipeline@1505225438:ref:refs/heads/main"
         }
       }
     }
