@@ -49,7 +49,7 @@ module "compute" {
 
 
 
-# monitoring config
+# monitoring configs
 module "monitoring" {
   source = "./modules/monitoring"
 
