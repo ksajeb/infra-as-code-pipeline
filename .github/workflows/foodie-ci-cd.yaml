@@ -1,7 +1,10 @@
 name: Foodie CI Pipeline
 on:
   push:
-    branches: [main]
+    branches: [main] # deploy to prod but after approval
+
+  pull_request:
+    branches: [main]  # staging deploy
 
 permissions:
   id-token: write
