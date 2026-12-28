@@ -3,10 +3,20 @@ on:
   push:
     branches: [main]
 
+  pull_request:
+    branches: [main]
+
 permissions:
   id-token: write
   contents: read
+
+concurrency:                  # one deployment at a time
+  group: foodie-${{ github.event_name }}
+  cancel-in-progress: false
   
+env:                          # picks staging or prod automatically
+  APP_ENV: ${{ github.event_name == 'pull_request' && 'staging' || 'prod' }}
+
 jobs:
   terraform-code-checking:
     name: Terraform Code Checking
@@ -26,7 +36,7 @@ jobs:
          # aws-region: ${{ vars.AWS_REGION }}
 
       - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v2
+        uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Format Checking
         run: terraform fmt -check -recursive
@@ -82,7 +92,7 @@ jobs:
         with:
           context: ${{ matrix.context }}
           push: true
-          tags: ${{ steps.login-ecr.outputs.registry }}/foodie-dev-${{matrix.app}}-ecr:${{ github.sha }}
+          tags: ${{ steps.login-ecr.outputs.registry }}/foodie-${{env.APP_ENV}}-${{matrix.app}}-ecr:${{ github.sha }}
 
 
 
@@ -92,6 +102,8 @@ jobs:
       matrix:
         app: [frontend, backend]
     needs: [build-and-push, terraform-code-checking]
+    # uses your GitHub environments (prod waits for approval)
+    environment: ${{ github.event_name == 'pull_request' && 'staging' || 'prod' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -112,7 +124,7 @@ jobs:
       - name: Download current task definition
         run: |
           aws ecs describe-task-definition \
-          --task-definition "foodie-dev-${{matrix.app}}" \
+          --task-definition "foodie-${{ env.APP_ENV }}-${{matrix.app}}" \
           --query "taskDefinition" > task-definition.json
 
       - name: Render Task Definition
@@ -121,13 +133,13 @@ jobs:
         with:
           task-definition: task-definition.json
           container-name: foodie-${{ matrix.app }}
-          image: ${{ steps.login-ecr.outputs.registry }}/foodie-dev-${{ matrix.app }}-ecr:${{ github.sha }}
+          image: ${{ steps.login-ecr.outputs.registry }}/foodie-${{ env.APP_ENV }}-${{ matrix.app }}-ecr:${{ github.sha }}
 
 
       - name: Deploy to Amazon ECS
         uses: aws-actions/amazon-ecs-deploy-task-definition@v2
         with:
           task-definition: ${{ steps.render.outputs.task-definition }}
-          service: foodie-dev-${{ matrix.app }}-service
-          cluster: foodie-dev-cluster
+          service: foodie-${{ env.APP_ENV }}-${{ matrix.app }}-service
+          cluster: foodie-${{ env.APP_ENV }}-cluster
           wait-for-service-stability: true
