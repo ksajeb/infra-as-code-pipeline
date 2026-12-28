@@ -27,8 +27,13 @@ resource "aws_ecs_service" "frontend" {
   depends_on = [
     aws_lb_listener.http
   ]
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
+  }
+
   lifecycle {
-    ignore_changes = [desired_count]
+    ignore_changes = [desired_count, task_definition]
   }
 
   tags = {
@@ -69,8 +74,13 @@ resource "aws_ecs_service" "backend" {
     aws_lb_listener_rule.backend
   ]
 
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
+  }
+
   lifecycle {
-    ignore_changes = [desired_count]
+    ignore_changes = [desired_count, task_definition]
   }
   tags = {
     Name    = "${var.project_name}-backend-service"
