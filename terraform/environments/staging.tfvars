@@ -17,6 +17,9 @@ log_retention_days = 14
 image_tag          = "latest"
 
 backend_environment = {}
-backend_secrets     = {}
+backend_secrets = {
+  MONGO_URI  = "arn:aws:secretsmanager:ap-south-1:287785301111:secret:foodie/staging/MONGO_URI-ewDCuc"
+  JWT_SECRET = "arn:aws:secretsmanager:ap-south-1:287785301111:secret:foodie/staging/JWT_SECRET-T3367q"
+}
 
 alarm_email = ""
