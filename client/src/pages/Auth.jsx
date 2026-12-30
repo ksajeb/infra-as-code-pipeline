@@ -47,10 +47,10 @@ export default function Auth({ mode }) {
         {isLogin && (
           <div className="mt-5 rounded-xl bg-gray-50 p-3 text-sm">
             <p className="mb-2 font-bold text-gray-600">Demo accounts</p>
-            <div className="flex gap-2">
-              <button type="button" className="btn-ghost flex-1 !py-2" onClick={() => setF({ ...f, email: 'demo@foodie.com', password: 'Demo@123' })}>Customer</button>
-              <button type="button" className="btn-ghost flex-1 !py-2" onClick={() => setF({ ...f, email: 'admin@foodie.com', password: 'Admin@123' })}>Admin</button>
-            </div>
+	// <div className="flex gap-2">
+          //    <button type="button" className="btn-ghost flex-1 !py-2" onClick={() => setF({ ...f, email: 'demo@foodie.com', password: 'Demo@123' })}>Customer</button>
+            //  <button type="button" className="btn-ghost flex-1 !py-2" onClick={() => setF({ ...f, email: 'admin@foodie.com', password: 'Admin@123' })}>Admin</button>
+            // </div>
           </div>
         )}
       </div>
