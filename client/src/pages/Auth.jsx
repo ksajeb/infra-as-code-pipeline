@@ -44,11 +44,6 @@ export default function Auth({ mode }) {
           <Field label="Password"><input type="password" className="input" required minLength={6} value={f.password} onChange={set('password')} autoComplete={isLogin ? 'current-password' : 'new-password'} /></Field>
           <button className="btn-primary w-full py-3" disabled={busy}>{busy ? 'Please wait…' : isLogin ? 'Log in' : 'Sign up'}</button>
         </form>
-        {isLogin && (
-          //<div className="mt-5 rounded-xl bg-gray-50 p-3 text-sm">
-            // <p className="mb-2 font-bold text-gray-600">Demo accounts</p>
-          //</div>
-        )}
       </div>
     </div>
   );
